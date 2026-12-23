@@ -4,6 +4,10 @@
 
 A SwiftUI and AppKit desktop monitor for Apple Silicon Macs. It shows CPU, GPU, memory and network throughput on a resizable card underneath regular windows. There is no Dock or menu bar icon. The app interface is in Simplified Chinese.
 
+**[Download MacMonitor 1.0.0 for Mac (DMG)](https://github.com/Hungmuk/MacMonitor/releases/download/v1.0.0/MacMonitor-1.0.0-arm64.dmg)** · [All releases](https://github.com/Hungmuk/MacMonitor/releases)
+
+For Apple Silicon Macs running macOS 14 or later. No Xcode required to install.
+
 <p align="center">
   <img src="docs/images/card.png" width="340" alt="CPU and GPU history, memory usage and network rates">
   &nbsp;&nbsp;
@@ -12,7 +16,15 @@ A SwiftUI and AppKit desktop monitor for Apple Silicon Macs. It shows CPU, GPU, 
 
 Previews use fixed sample values. [View the full eight-module layout](docs/images/extended.png).
 
-## Build and run
+## Install
+
+1. Quit any older copy from the card’s context menu. Open the DMG and drag **桌面监控** into **Applications**.
+2. Eject the disk image and launch **桌面监控** from Applications. Show the desktop to find the card at the top right. There is no Dock or menu bar icon.
+3. Right-click the card to open settings. Launch at login is optional under 通用.
+
+**First launch** · This build is ad hoc signed and has no Apple Developer ID signature or notarization. If macOS cannot verify the developer, check the source and [SHA-256 checksum](https://github.com/Hungmuk/MacMonitor/releases/download/v1.0.0/MacMonitor-1.0.0-arm64.dmg.sha256). Only if you trust the app, follow [Apple’s instructions](https://support.apple.com/en-us/102445) for **System Settings → Privacy & Security → Open Anyway**. Stop if macOS reports damage or malware.
+
+## Build from source
 
 The deployment target is macOS 14 on Apple Silicon. Hardware sampling was tested on an M4 Pro. Install Apple's Command Line Tools with `xcode-select --install` if needed. Clone and build with the following commands. If you downloaded a ZIP, open its extracted directory in Terminal and skip the first two lines.
 
@@ -23,7 +35,7 @@ cd MacMonitor
 open "build/桌面监控.app"
 ```
 
-The build uses local ad hoc signing and has no third-party package dependencies. Quit the app before moving it to Applications. Enable launch at login from the installed copy if desired.
+The app has no third-party package dependencies. See [packaging instructions](Packaging/README.md) to create the DMG.
 
 ## Controls
 

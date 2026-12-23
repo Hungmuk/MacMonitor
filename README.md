@@ -4,6 +4,10 @@
 
 在 Mac 桌面上查看 CPU、GPU、内存和上下行网速。卡片留在桌面层，打开其他窗口就能盖住它。应用使用 SwiftUI、AppKit 和 IOKit，不占用 Dock 或菜单栏。
 
+**[下载 MacMonitor 1.0.0 安装包（DMG）](https://github.com/Hungmuk/MacMonitor/releases/download/v1.0.0/MacMonitor-1.0.0-arm64.dmg)** · [所有版本](https://github.com/Hungmuk/MacMonitor/releases)
+
+适用于 Apple Silicon（M 系列）Mac，需 macOS 14 或更高版本。安装无需 Xcode。
+
 <p align="center">
   <img src="docs/images/card.png" width="340" alt="默认卡片，显示 CPU 和 GPU 曲线、内存占用和实时网速">
   &nbsp;&nbsp;
@@ -11,6 +15,14 @@
 </p>
 
 图片由应用界面使用固定示例数据生成。界面语言为简体中文。
+
+## 安装和首次打开
+
+1. 打开下载的 DMG，将左侧的「桌面监控」拖到右侧的「应用程序」文件夹。如果已有旧版，先右键点击桌面卡片并退出。
+2. 推出磁盘映像，从「应用程序」打开「桌面监控」。显示桌面即可看到右上角的卡片。应用没有 Dock 或菜单栏图标。
+3. 右键点击卡片打开「组件设置」。在「通用」中可开启登录自启。
+
+**首次打开提示**　本版采用本机临时签名，未使用 Apple Developer ID 签名，也未经 Apple 公证。如果 macOS 提示无法验证开发者，请先核对下载来源和[校验值](https://github.com/Hungmuk/MacMonitor/releases/download/v1.0.0/MacMonitor-1.0.0-arm64.dmg.sha256)。仅在确认可信后，根据 [Apple 的说明](https://support.apple.com/zh-cn/102445)到「系统设置 → 隐私与安全性」选择「仍要打开」。如果系统提示应用已损坏或包含恶意软件，请停止安装。
 
 ## 从源码运行
 
@@ -27,7 +39,7 @@ cd MacMonitor
 open "build/桌面监控.app"
 ```
 
-应用使用本机临时签名，无需下载第三方软件包。长期使用可以先退出，再将生成的应用拖入「应用程序」文件夹。需要登录自启时，在安装位置打开应用并进入「组件设置 → 通用」开启。
+编译应用本身无需第三方软件包。制作安装包请参阅[打包说明](Packaging/README.md)。
 
 ## 怎么用
 
